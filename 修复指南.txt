@@ -1,0 +1,117 @@
+============================================
+  离线同声传译 - 问题修复指南
+============================================
+
+您遇到的问题分析：
+1. ❌ 网络连接超时（pypi.org 连接失败）
+2. ⚠️ 缺少 ffmpeg（导致音频播放警告）
+3. ⚠️ Windows  symlink 警告（可忽略）
+
+============================================
+【方案一】快速修复（推荐）
+============================================
+
+步骤 1：安装 ffmpeg（解决音频播放问题）
+------------------------------------------
+方法 A - 使用 Chocolatey（推荐）：
+  以管理员身份打开 PowerShell，运行：
+  choco install ffmpeg
+
+方法 B - 手动安装：
+  1. 访问：https://www.gyan.dev/ffmpeg/builds/
+  2. 下载 "ffmpeg-release-essentials.zip"
+  3. 解压到 D:\OfflineInterpreter\ffmpeg
+  4. 将 D:\OfflineInterpreter\ffmpeg\bin 添加到系统 PATH
+
+方法 C - 使用修复脚本（自动下载）：
+  双击运行 "install_ffmpeg.bat"
+
+步骤 2：使用国内镜像重新安装依赖
+------------------------------------------
+以管理员身份打开命令提示符，进入 D:\离线同声传译，运行：
+
+  call python_env\Scripts\activate
+  pip install --upgrade pip -i https://pypi.tuna.tsinghua.edu.cn/simple
+  pip install sounddevice numpy soundfile pydub pyttsx3 faster-whisper argostranslate -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+步骤 3：启用开发者模式（解决 symlink 警告）
+------------------------------------------
+Windows 10/11:
+  设置 → 更新和安全 → 对于开发人员 → 启用"开发人员模式"
+  
+或者以管理员身份运行程序（右键 → 以管理员身份运行）
+
+步骤 4：启动程序
+------------------------------------------
+双击运行 "start_fixed.bat"
+
+============================================
+【方案二】完整重装（如果方案一无效）
+============================================
+
+1. 删除旧环境：
+   删除整个 D:\离线同声传译\python_env 文件夹
+
+2. 重新创建虚拟环境：
+   cd D:\离线同声传译
+   python -m venv python_env
+
+3. 使用国内镜像安装：
+   call python_env\Scripts\activate
+   pip install --upgrade pip -i https://pypi.tuna.tsinghua.edu.cn/simple
+   pip install setuptools wheel -i https://pypi.tuna.tsinghua.edu.cn/simple
+   pip install sounddevice numpy soundfile pydub pyttsx3 -i https://pypi.tuna.tsinghua.edu.cn/simple
+   pip install faster-whisper argostranslate -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+4. 安装 ffmpeg（参考方案一步骤 1）
+
+5. 启动：
+   python lightweight_interpreter.py
+
+============================================
+【方案三】简化版（无需 ffmpeg）
+============================================
+
+如果 ffmpeg 安装困难，可以使用简化版本：
+
+1. 编辑 config.json，添加：
+   "use_tts": false
+
+2. 程序将只进行语音识别和翻译，不播放语音
+   （翻译结果会显示在屏幕上）
+
+============================================
+常见问题解答
+============================================
+
+Q: sounddevice 安装失败怎么办？
+A: 先安装 Visual Studio Build Tools
+   下载地址：https://visualstudio.microsoft.com/zh-hans/visual-cpp-build-tools/
+   安装时勾选"使用 C++ 的桌面开发"
+
+Q: 模型下载太慢或失败？
+A: 设置环境变量使用镜像：
+   set HF_ENDPOINT=https://hf-mirror.com
+   然后重新运行程序
+
+Q: 程序启动后没有声音？
+A: 1. 检查麦克风权限（设置→隐私→麦克风）
+   2. 检查默认录音设备是否正确
+   3. 确保已安装 ffmpeg
+
+Q: 翻译速度慢？
+A: 1. 在 config.json 中将模型改为 "tiny" 或 "base"
+   2. 关闭其他占用 CPU 的程序
+   3. 确保电源模式为"最佳性能"
+
+============================================
+技术支持
+============================================
+
+如果以上方法都无法解决，请提供以下信息：
+1. Windows 版本
+2. Python 版本（运行 python --version）
+3. 完整的错误日志
+4. 网络环境（是否需要代理）
+
+祝使用愉快！🎉
