@@ -1,0 +1,12 @@
+{
+    "source_language": "en",
+    "target_language": "zh",
+    "whisper_model": "large-v3-turbo",
+    "translation_model": "nllb-200-distilled-600M",
+    "chunk_duration": 3.0,
+    "silence_threshold": 0.5,
+    "use_cpu_optimization": true,
+    "enable_voice_activity_detection": true,
+    "max_queue_size": 10,
+    "output_audio_speed": 1.2
+}

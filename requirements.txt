@@ -1,0 +1,17 @@
+# 核心依赖 - 精简版
+sounddevice>=0.4.6
+numpy>=1.24.0,<2.0.0
+soundfile>=0.10.3
+scipy>=1.11.0
+
+# 语音识别 - faster-whisper (使用 tiny 模型)
+faster-whisper>=1.0.0
+
+# 翻译引擎 - argostranslate (轻量级)
+argostranslate>=1.9.0
+
+# 音频处理
+pydub>=0.25.1
+
+# 语音合成
+pyttsx3>=2.90
